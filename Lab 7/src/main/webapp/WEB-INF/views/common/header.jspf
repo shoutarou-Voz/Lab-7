@@ -1,0 +1,39 @@
+<%@ page pageEncoding="UTF-8" %>
+<%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
+<div class="topbar">
+    <div class="brand">
+        <div class="brand-mark">L7</div>
+        <div>
+            <strong>Lab 7 Web Security</strong>
+            <span>Visitors: ${applicationScope.visitors}</span>
+        </div>
+    </div>
+
+    <div class="welcome">
+        <c:choose>
+            <c:when test="${empty sessionScope.user}">
+                <strong>Welcome you</strong>
+                            </c:when>
+            <c:otherwise>
+                <strong>Welcome ${sessionScope.user.fullname}</strong>
+                <span>${sessionScope.user.admin ? 'Admin' : 'User'}</span>
+            </c:otherwise>
+        </c:choose>
+    </div>
+
+    <div class="nav">
+        <a href="${pageContext.request.contextPath}/home/index">Trang chủ</a>
+        <a href="${pageContext.request.contextPath}/user/index">Users</a>
+        <c:if test="${sessionScope.user.admin}">
+            <a href="${pageContext.request.contextPath}/admin/home/index">Quản trị</a>
+        </c:if>
+        <c:choose>
+            <c:when test="${empty sessionScope.user}">
+                <a class="primary" href="${pageContext.request.contextPath}/account/sign-in">Đăng nhập</a>
+            </c:when>
+            <c:otherwise>
+                <a class="primary" href="${pageContext.request.contextPath}/account/sign-out">Đăng xuất</a>
+            </c:otherwise>
+        </c:choose>
+    </div>
+</div>
